@@ -8,21 +8,33 @@ on:
 
 jobs:
   docs-lifecycle:
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Validate docs lifecycle surface
-        shell: powershell
+        shell: bash
         run: |
-          foreach ($path in @("README.md", "CLAUDE.md", "LICENSE")) {
-            if (-not (Test-Path $path)) { throw "Missing required root file: $path" }
-          }
-          Select-String -Path README.md -Pattern "Extraction status" -Quiet | ForEach-Object { if (-not $_) { throw "README missing lifecycle status" } }
-          Select-String -Path CLAUDE.md -Pattern "Python 3.11" -Quiet | ForEach-Object { if (-not $_) { throw "CLAUDE.md missing Python convention" } }
-          $tracked = git ls-files
-          $forbidden = $tracked | Where-Object { $_ -match '(^|/)(\.env|.+\.(pem|key))$' } | Select-Object -First 1
-          if ($forbidden) { throw "Forbidden secret-like tracked file present: $forbidden" }
-          "docs lifecycle validation passed"
+          set -e
+          for path in README.md CLAUDE.md LICENSE; do
+            if [ ! -f "$path" ]; then
+              echo "ERROR: Missing required root file: $path"
+              exit 1
+            fi
+          done
+          if ! grep -q "Extraction status" README.md; then
+            echo "ERROR: README missing lifecycle status"
+            exit 1
+          fi
+          if ! grep -q "Python 3.11" CLAUDE.md; then
+            echo "ERROR: CLAUDE.md missing Python convention"
+            exit 1
+          fi
+          forbidden=$(git ls-files | grep -E '(^|/)(\.env|.+\.(pem|key))$' | head -1 || true)
+          if [ -n "$forbidden" ]; then
+            echo "ERROR: Forbidden secret-like tracked file present: $forbidden"
+            exit 1
+          fi
+          echo "docs lifecycle validation passed"
