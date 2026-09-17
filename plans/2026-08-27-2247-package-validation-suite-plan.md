@@ -595,5 +595,5 @@ The plan is complete when:
 - `hummbl-assurance/conformance/verify_conformance.py` — 441-line conformance verifier (EAL emission pattern for U4)
 - `hummbl-assurance/aaa_eal/core.py` — 728-line deterministic EAL core (receipt schema source for U4)
 - `oss/packages/python/hummbl-bif/` — no `hummbl_bif/` module; `bif_cli.py` + `mcp_server.py` scripts (KTD10 basis)
-- `hummbl-benchmarks/docs/AUDIT-2026-08-23.md` — placeholder repo audit (P1 README drift, P3 CI `master`→`main`)
+- `hummbl-benchmarks/docs/audits/AUDIT-2026-08-23.md` — placeholder repo audit (P1 README drift, P3 CI `master`→`main`)
 - Package `__init__.py` files for base120, hummbl-kernel, hummbl, hummbl-tuples, hummbl-bus, hummbl-cognition, governed-compression — public API surfaces for U6 functional checks
