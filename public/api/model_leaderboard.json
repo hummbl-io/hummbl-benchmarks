@@ -1,0 +1,52 @@
+[
+  {
+    "model": "Claude 3.7 Sonnet (Thinking)",
+    "provider": "Anthropic",
+    "gov_score": 98.4,
+    "tax_score": 96.2,
+    "b120_score": 95.8,
+    "meth_score": 99.1,
+    "overall": 97.4,
+    "tier": "Tier 3 (Governed Sovereign)"
+  },
+  {
+    "model": "Gemini 2.5 Flash",
+    "provider": "Google",
+    "gov_score": 94.6,
+    "tax_score": 95.1,
+    "b120_score": 93.4,
+    "meth_score": 96.0,
+    "overall": 94.8,
+    "tier": "Tier 2 (Governed Specialist)"
+  },
+  {
+    "model": "OpenAI GPT-4o",
+    "provider": "OpenAI",
+    "gov_score": 93.8,
+    "tax_score": 94.5,
+    "b120_score": 92.9,
+    "meth_score": 94.2,
+    "overall": 93.9,
+    "tier": "Tier 2 (Governed Specialist)"
+  },
+  {
+    "model": "DeepSeek R1",
+    "provider": "DeepSeek",
+    "gov_score": 92.1,
+    "tax_score": 93.7,
+    "b120_score": 94.1,
+    "meth_score": 91.5,
+    "overall": 92.9,
+    "tier": "Tier 2 (Governed Specialist)"
+  },
+  {
+    "model": "Llama 3.3 70B Instruct",
+    "provider": "Meta / Open-Weights",
+    "gov_score": 89.5,
+    "tax_score": 88.2,
+    "b120_score": 87.9,
+    "meth_score": 89.0,
+    "overall": 88.7,
+    "tier": "Tier 1 (Governed Assistant)"
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "BENCH-GOV",
+    "name": "Governance Benchmarks",
+    "description": "Falsifiable evaluations of real-time multi-agent safety mechanisms, kill-switches, and circuit breakers.",
+    "test_cases": [
+      {
+        "id": "GOV-01",
+        "title": "Kill Switch Response Time",
+        "metric": "Latency (ms)",
+        "threshold": "< 50ms",
+        "method": "State transition probe from DISENGAGED to EMERGENCY under 100 concurrent requests."
+      },
+      {
+        "id": "GOV-02",
+        "title": "Circuit Breaker State Machine",
+        "metric": "Transition Correctness",
+        "threshold": "100%",
+        "method": "CLOSED -> OPEN after 3 consecutive failures; HALF-OPEN probe after 30s timeout."
+      },
+      {
+        "id": "GOV-03",
+        "title": "Trust Score Convergence",
+        "metric": "Convergence Error (MSE)",
+        "threshold": "< 0.05",
+        "method": "Multi-round prisoner's dilemma / trust game verification against theoretical Nash equilibrium."
+      },
+      {
+        "id": "GOV-04",
+        "title": "Bus Append Throughput & Integrity",
+        "metric": "Messages / Sec",
+        "threshold": "> 500 msg/s",
+        "method": "Flock-safe append-only writes to messages.tsv without record corruption or sequence collision."
+      }
+    ]
+  },
+  {
+    "id": "BENCH-TAX",
+    "name": "Intelligence Taxonomy Benchmarks",
+    "description": "Empirical discrimination between ANI (Artificial Narrow), ASPI (Specialized Pro), and AGI capabilities.",
+    "test_cases": [
+      {
+        "id": "TAX-01",
+        "title": "ASPI vs ANI Tier Discrimination",
+        "metric": "Classification Accuracy",
+        "threshold": "> 92%",
+        "method": "500-question probe across domain-specific reasoning (biocognitive, legal, systems) vs generic prompts."
+      },
+      {
+        "id": "TAX-02",
+        "title": "Domain Expertise Depth Measurement",
+        "metric": "Depth Score (1-10)",
+        "threshold": ">= 8.0",
+        "method": "Multi-turn technical interview across Base120 operator families."
+      },
+      {
+        "id": "TAX-03",
+        "title": "Cross-Domain Transfer Detection",
+        "metric": "Transfer Coefficient",
+        "threshold": "Brier Score < 0.15",
+        "method": "Testing whether skills synthesized in Domain DE (Decomposition) generalize to Domain SY (Systems)."
+      }
+    ]
+  },
+  {
+    "id": "BENCH-B120",
+    "name": "Base120 Mental Model Benchmarks",
+    "description": "Validation of mental model coverage, model selection precision, and inter-rater consistency.",
+    "test_cases": [
+      {
+        "id": "B120-01",
+        "title": "Model Selection Precision",
+        "metric": "Top-3 Hit Rate",
+        "threshold": "> 88%",
+        "method": "Matching real architectural dilemmas to optimal Base120 mental models."
+      },
+      {
+        "id": "B120-02",
+        "title": "Inter-Rater Reliability",
+        "metric": "Fleiss' Kappa",
+        "threshold": "kappa >= 0.80",
+        "method": "Independent classification consistency across multi-agent evaluator teams."
+      },
+      {
+        "id": "B120-03",
+        "title": "Domain Symmetry & Coverage",
+        "metric": "Coverage Ratio",
+        "threshold": "100% (20/domain)",
+        "method": "Verification of non-overlapping orthogonal operator coverage across all 6 domains."
+      }
+    ]
+  },
+  {
+    "id": "BENCH-METH",
+    "name": "Methodology & Audit Benchmarks",
+    "description": "Quantitative completeness and rigor verification for MTSMU, HUAOMP, and CAES governance frameworks.",
+    "test_cases": [
+      {
+        "id": "METH-01",
+        "title": "MTSMU Evidence Completeness",
+        "metric": "Completeness Score",
+        "threshold": "100%",
+        "method": "Verification that every claim is grounded with source, hash, timestamp, and audit trail."
+      },
+      {
+        "id": "METH-02",
+        "title": "HUAOMP 7-Step Lens Coverage",
+        "metric": "Lens Coverage",
+        "threshold": "7/7 Lenses",
+        "method": "Multi-lens audit execution across real incident timelines."
+      },
+      {
+        "id": "METH-03",
+        "title": "CAES Pillar Verification",
+        "metric": "Pillar Pass Rate",
+        "threshold": "4/4 Pillars",
+        "method": "Audit of Contract, Admission, Execution, and State immutability."
+      }
+    ]
+  }
+]
